@@ -37,7 +37,7 @@ TEAM_COLORS = ["#bde5c5", "#00c3d0", "#ffcc00", "#ff2d55", "#34c759", "#a78bfa",
 COOKIE_HOST = "qa_host"
 COOKIE_PLAYER = "qa_player"
 COOKIE_MAX_AGE = 60 * 60 * 24 * 30
-STATIC_FILES = {"/bg.svg", "/logo.svg", "/styles.css", "/app.js"}
+STATIC_FILES = {"/bg.svg", "/logo.svg", "/styles.css", "/app.js", "/robots.txt"}
 PIN_MAX_FAILS = 5
 PIN_LOCK_SECONDS = 600
 
@@ -245,6 +245,7 @@ class Handler(SimpleHTTPRequestHandler):
     def end_headers(self):
         for cookie_header in getattr(self, "_pending_cookies", []):
             self.send_header("Set-Cookie", cookie_header)
+        self.send_header("X-Robots-Tag", "noindex, nofollow, noarchive")
         if not self.path.startswith("/api/"):
             self.send_header("Cache-Control", "no-store, max-age=0")
         super().end_headers()
